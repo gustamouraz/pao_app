@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A boa do pão</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #101010;
+        color: #f4f4f5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 34rem),
+          radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 30rem),
+          #101010;
+      }
+
+      main {
+        width: min(920px, 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        background: rgba(22, 22, 22, 0.88);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 30px;
+      }
+
+      h1,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 44px);
+        line-height: 1;
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        color: #cbd5e1;
+      }
+
+      section {
+        display: grid;
+        gap: 18px;
+        padding: 28px;
+      }
+
+      .notice {
+        border: 1px solid rgba(245, 158, 11, 0.28);
+        border-radius: 18px;
+        background: rgba(245, 158, 11, 0.1);
+        padding: 18px;
+        color: #fde68a;
+        line-height: 1.55;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 18px;
+      }
+
+      .card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+
+      code {
+        display: block;
+        margin-top: 10px;
+        padding: 12px;
+        overflow-x: auto;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        color: #e5e7eb;
+      }
+
+      a {
+        color: #67e8f9;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0 18px;
+        background: #f4f4f5;
+        color: #111;
+        font-weight: 700;
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: #f4f4f5;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 12px;
+        }
+
+        header,
+        section {
+          padding: 20px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo" aria-hidden="true">🥖</div>
+        <div>
+          <h1>A boa do pão</h1>
+          <p class="subtitle">Escala, histórico, férias, feriados e notificações.</p>
+        </div>
+      </header>
+
+      <section>
+        <div class="notice">
+          GitHub Pages publica apenas arquivos estáticos. Esta aplicação usa backend Python, autenticação,
+          APIs, uploads e armazenamento em JSON; por isso a versão completa precisa rodar em um servidor.
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <strong>Rodar localmente</strong>
+            Abra o projeto em uma máquina com Python instalado e execute:
+            <code>python app.py serve</code>
+          </div>
+
+          <div class="card">
+            <strong>Acessar na rede local</strong>
+            Configure o servidor com `HOST=0.0.0.0` e acesse pelo IP da máquina:
+            <code>http://IP-DO-SERVIDOR:3333</code>
+          </div>
+
+          <div class="card">
+            <strong>Dados protegidos</strong>
+            A pasta `data/` e o arquivo `.env` não são publicados no GitHub.
+          </div>
+
+          <div class="card">
+            <strong>Próximo passo para internet</strong>
+            Para uso fora da rede local, publique em um host com backend Python, HTTPS e armazenamento persistente.
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="button" href="https://github.com/gustamouraz/pao_app">Ver repositório</a>
+          <a class="button secondary" href="https://github.com/gustamouraz/pao_app/blob/main/README.md">Ver instruções</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
