@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+data/
+node_modules/
+ui/node_modules/
+__pycache__/
+*.pyc
+
+desktop.ini
+*.log
+*.tmp
+
+public/qa-*.png
+legacy-panel.zip
+

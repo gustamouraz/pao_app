@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A boa do pão - legado</title>
+    <link rel="stylesheet" href="/styles.css?v=20260508-3">
+  </head>
+  <body>
+    <div id="authGate" class="auth-gate" hidden>
+      <section class="auth-card">
+        <div>
+          <h1><img class="brand-icon" src="/pao.png" alt=""> A boa do pão</h1>
+          <p id="authMessage">Carregando...</p>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            Usuário
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="usuario">
+          </label>
+          <label>
+            Senha
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="senha">
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form id="bootstrapForm" class="auth-form" hidden>
+          <label>
+            Nome
+            <input id="bootstrapName" type="text" placeholder="Nome exibido">
+          </label>
+          <label>
+            Usuário
+            <input id="bootstrapUsername" type="text" autocomplete="username" placeholder="usuario">
+          </label>
+          <label>
+            Senha
+            <input id="bootstrapPassword" type="password" autocomplete="new-password" placeholder="senha">
+          </label>
+          <button type="submit">Criar primeiro usuário</button>
+        </form>
+
+        <button id="switchAuthMode" type="button" class="ghost-button">Criar primeiro usuário</button>
+      </section>
+    </div>
+
+    <main id="appShell" class="shell" hidden>
+      <header class="topbar">
+        <div>
+          <h1><img class="brand-icon" src="/pao.png" alt=""> A boa do pão</h1>
+          <p id="source">Carregando dados...</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="session-info">
+            <strong id="sessionUser">Visitante</strong>
+            <span id="sessionRole" class="muted"></span>
+          </div>
+          <button id="refresh" type="button">Atualizar</button>
+          <button id="logout" type="button">Sair</button>
+        </div>
+      </header>
+
+      <nav class="fluid-menu" aria-label="Visualizações" data-expanded="false">
+        <button id="menuToggle" class="fluid-menu-trigger" type="button" aria-expanded="false" aria-controls="menuOptions">
+          <span class="fluid-menu-trigger-copy">
+            <strong id="menuCurrentLabel">Hoje</strong>
+            <span class="muted">Navegação</span>
+          </span>
+          <span class="fluid-menu-trigger-mark" aria-hidden="true">
+            <span class="fluid-menu-trigger-bars"></span>
+          </span>
+        </button>
+        <div id="menuOptions" class="fluid-menu-options">
+          <button class="tab fluid-menu-item active" type="button" data-view="todayView" data-label="Hoje">Hoje</button>
+          <button class="tab fluid-menu-item" type="button" data-view="historyView" data-label="Histórico">Histórico</button>
+          <button class="tab fluid-menu-item" type="button" data-view="calendarView" data-label="Calendário">Calendário</button>
+          <button class="tab fluid-menu-item" type="button" data-view="settingsView" data-label="Feriados">Feriados</button>
+          <button class="tab fluid-menu-item" type="button" data-view="vacationsView" data-label="Férias">Férias</button>
+          <button class="tab fluid-menu-item" type="button" data-view="usersView" data-label="Usuários">Usuários</button>
+        </div>
+      </nav>
+
+      <section id="todayView" class="view active">
+        <h2 class="view-title">A boa de hoje?</h2>
+        <section class="today-layout" id="today"></section>
+        <section class="grid">
+          <div class="panel">
+            <h2>Próximos dias</h2>
+            <div id="upcoming" class="list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Fila</h2>
+              <button id="newStudent" type="button">Novo</button>
+            </div>
+            <div id="queue" class="list compact"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="historyView" class="view">
+        <section class="panel">
+          <h2>Lista da boa</h2>
+          <div id="history" class="list"></div>
+        </section>
+      </section>
+
+      <section id="calendarView" class="view">
+        <section class="panel">
+          <div class="calendar-head">
+            <h2>Agenda</h2>
+            <div>
+              <button id="prevMonth" type="button">Anterior</button>
+              <button id="nextMonth" type="button">Próximo</button>
+            </div>
+          </div>
+          <div id="calendarTitle" class="muted"></div>
+          <div id="calendar" class="calendar"></div>
+        </section>
+      </section>
+
+      <section id="settingsView" class="view panel holidays">
+        <h2>Feriados</h2>
+        <form id="holidayForm" class="holiday-form">
+          <input id="holidayDate" type="date" required>
+          <input id="holidayName" type="text" placeholder="Nome do feriado" required>
+          <button type="submit">Adicionar</button>
+        </form>
+        <div id="holidays" class="list compact"></div>
+      </section>
+
+      <section id="vacationsView" class="view panel holidays">
+        <h2>Férias</h2>
+        <form id="vacationForm" class="holiday-form">
+          <select id="vacationStudent" required>
+            <option value="">Colaborador</option>
+          </select>
+          <input id="vacationStart" type="date" required>
+          <input id="vacationEnd" type="date" required>
+          <input id="vacationNotes" type="text" placeholder="Observação">
+          <button type="submit">Adicionar</button>
+        </form>
+        <div id="vacations" class="list compact"></div>
+      </section>
+
+      <section id="usersView" class="view panel holidays">
+        <div class="panel-head">
+          <h2>Usuários</h2>
+          <button id="newUser" type="button">Novo</button>
+        </div>
+        <div id="users" class="list compact"></div>
+      </section>
+
+      <dialog id="dayDialog" class="day-dialog">
+        <div class="dialog-head">
+          <h2 id="dayDialogTitle">Detalhes do dia</h2>
+          <button id="closeDayDialog" class="dialog-close" type="button" aria-label="Fechar modal">
+            <span aria-hidden="true">×</span>
+            <span class="sr-only">Fechar</span>
+          </button>
+        </div>
+        <div id="dayDialogBody" class="dialog-body"></div>
+      </dialog>
+
+      <dialog id="studentDialog" class="day-dialog">
+        <form id="studentForm" method="dialog">
+          <div class="dialog-head">
+            <h2 id="studentDialogTitle">Colaborador</h2>
+            <button id="closeStudentDialog" class="dialog-close" type="button" aria-label="Fechar modal">
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">Fechar</span>
+            </button>
+          </div>
+          <div class="dialog-body form-grid">
+            <input id="studentId" type="hidden">
+            <label>Nome<input id="studentName" type="text" required></label>
+            <label>Ordem<input id="studentOrder" type="number" min="0" step="1"></label>
+            <label>E-mail<input id="studentEmail" type="email"></label>
+            <label>Telefone<input id="studentPhone" type="text"></label>
+            <div class="photo-field">
+              <span>Foto</span>
+              <img id="studentPhotoPreview" class="photo-preview" alt="">
+              <div id="studentPhotoPath" class="muted"></div>
+              <input id="studentPhoto" type="hidden">
+              <input id="studentPhotoFile" class="file-hidden" type="file" accept="image/*">
+              <button id="replaceStudentPhoto" type="button">Substituir foto</button>
+            </div>
+            <label class="check-row"><input id="studentActive" type="checkbox"> Ativo na fila</label>
+          </div>
+          <div class="dialog-actions">
+            <button id="saveStudent" type="submit">Salvar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="userDialog" class="day-dialog">
+        <form id="userForm" method="dialog">
+          <div class="dialog-head">
+            <h2 id="userDialogTitle">Usuário</h2>
+            <button id="closeUserDialog" class="dialog-close" type="button" aria-label="Fechar modal">
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">Fechar</span>
+            </button>
+          </div>
+          <div class="dialog-body form-grid">
+            <input id="userId" type="hidden">
+            <label>Nome<input id="userName" type="text" required></label>
+            <label>Usuário<input id="userUsername" type="text" required></label>
+            <label>Senha<input id="userPassword" type="password" placeholder="Deixe em branco para manter"></label>
+            <label>Perfil
+              <select id="userRole" required>
+                <option value="viewer">Somente visualizar</option>
+                <option value="editor">Pode alterar</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </label>
+          </div>
+          <div class="dialog-actions">
+            <button id="deleteUser" type="button" class="danger-button">Excluir</button>
+            <button id="saveUser" type="submit">Salvar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div id="loadingOverlay" class="loading-overlay" hidden>
+        <div class="loading-box">
+          <img src="/loading.gif" alt="">
+          <strong>Carregando...</strong>
+        </div>
+      </div>
+    </main>
+    <script src="/app.js?v=20260508-3" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>A boa do pão</title>
+    <link rel="icon" type="image/png" href="/pao.png">
+    <link rel="stylesheet" href="/styles.css?v=20260508-modal-responsive">
+    <script>
+      window.tailwind = {
+        config: {
+          theme: {
+            extend: {
+              boxShadow: {
+                soft: "0 18px 50px rgba(0, 0, 0, 0.35)"
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#111111] text-zinc-100">
+    <div id="root"></div>
+    <script>
+      window.addEventListener("error", function (event) {
+        document.body.innerHTML = '<div style="padding:24px;color:#fff;background:#111;font-family:Arial,sans-serif"><h1 style="font-size:22px;margin:0 0 12px">Erro ao carregar o painel</h1><pre style="white-space:pre-wrap;color:#fca5a5">' + String(event.message || event.error || "Erro desconhecido") + '</pre></div>';
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        var reason = event.reason && (event.reason.message || event.reason);
+        document.body.innerHTML = '<div style="padding:24px;color:#fff;background:#111;font-family:Arial,sans-serif"><h1 style="font-size:22px;margin:0 0 12px">Erro ao carregar o painel</h1><pre style="white-space:pre-wrap;color:#fca5a5">' + String(reason || "Falha inesperada") + '</pre></div>';
+      });
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script>
+      if (!window.React) {
+        document.body.innerHTML = '<div style="padding:24px;color:#fff;background:#111">React não carregou.</div>';
+      }
+    </script>
+    <script src="/app.compiled.js?v=20260508-modal-responsive"></script>
+  </body>
+</html>
